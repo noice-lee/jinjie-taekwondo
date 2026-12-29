@@ -115,13 +115,11 @@ details p {margin:0 32px 22px 0; color:var(--subtle)}
 .outro .button {background:#fff; color:#151518}
 footer {gap:25px; padding-block:46px; color:var(--subtle); font-size:14px}
 footer .brand span {font-size:20px}
-footer a:last-child {display:flex; align-items:center; gap:4px; font-weight:600}
-footer svg {width:16px; height:16px}
 
 @media (hover:hover) {
   .button:hover {background:#d41e19; color:#fff}
   .button:hover svg {transform:translateX(3px)}
-  nav a:hover, .watch:hover, .text-action:hover, footer a:last-child:hover, summary:hover {color:var(--red)}
+  nav a:hover, .watch:hover, .text-action:hover, summary:hover {color:var(--red)}
   .watch:hover video {transform:scale(1.1)}
   .coach:hover .play {transform:scale(1.08); color:white; background:var(--red); border-color:var(--red)}
   .course:hover img {transform:scale(1.06)}
@@ -240,7 +238,7 @@ footer svg {width:16px; height:16px}
   .outro .button svg {width:18px}
   footer {padding-block:28px calc(26px + env(safe-area-inset-bottom)); flex-wrap:wrap; gap:16px}
   footer .brand span {font-size:17px}
-  footer p {order:3; width:100%}
+  footer p {width:100%}
 }
 @media (max-width:370px) {
   :root {--edge:4.5%}
