@@ -1,0 +1,9 @@
+Tom Select 2.7.0, base distribution
+https://github.com/orchidjs/tom-select
+Apache License, Version 2.0 (see LICENSE.txt)
+
+Included code and credits from the upstream distribution:
+Copyright (c) 2013 Brian Reavis & contributors
+Copyright (c) 2013–2020 Brian Reavis & contributors
+@orchidjs/sifter 1.2.0 and @orchidjs/unicode-variants 1.2.2 (Apache-2.0)
+highlight v3 | MIT license | Johann Burkard <jb@eaio.com>

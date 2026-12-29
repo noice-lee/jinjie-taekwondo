@@ -43,6 +43,8 @@ python -m http.server 8000 --bind 127.0.0.1
 
 首页静音预览约 40 KB，只播放一次。开启减少动态效果或浏览器报告节省流量时保留封面。18 秒正片在点击后播放，关闭窗口时停止。所有表单操作都在内存中完成。
 
+选班使用本地打包的 Tom Select 基础版，关闭文本输入和搜索。点击或用方向键选择班级，按回车确认，按 Esc 收起列表。组件文件加载失败时，可通过原生列表继续选班。修改 `courses` 时，选项与试听时段会一起更新。
+
 正式招生时请换成真实场馆资料和获准公开的影像。在 `showTrial` 的提交逻辑中接入自己的预约服务，由服务端核验剩余名额并返回预约结果，再相应更新试听卡和演示提示。
 
 ## 素材与许可
@@ -50,3 +52,4 @@ python -m http.server 8000 --bind 127.0.0.1
 - 项目代码使用 [MIT 许可](./LICENSE)。项目自制的标志、示例配图与合成短片在可授权范围内随项目按同一许可提供。
 - 五张概念图由内置 imagegen 生成，详见[生成提示词](./docs/art-direction.md)。短片用这些静态画面、动态排版与转场剪辑而成，配乐由 Sound 生成。
 - 标题使用 [Noto Sans SC 字体子集](./assets/fonts/noto-sans-sc-OFL.txt)，英文装饰使用 [Barlow Condensed](./assets/fonts/barlow-condensed-OFL.txt)，两者均保留 SIL Open Font License 1.1。更换标题后，子集未包含的汉字会自动回退到系统字体。
+- [Tom Select 2.7.0](https://tom-select.js.org/) 基础版保留 [Apache 2.0 许可](./assets/vendor/tom-select/LICENSE.txt) 和[第三方声明](./assets/vendor/tom-select/NOTICE.txt)。

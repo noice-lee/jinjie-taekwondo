@@ -104,7 +104,16 @@ $('#courses').innerHTML = courses.map((course,i) => `
     <span class="round"><svg><use href="#diagonal"/></svg></span>
   </button>`).join('');
 
+// 弹窗会反复打开，及时解除组件在 document 和 window 上的监听。
+function releaseClassPicker() {
+  $('#class-select')?.tomselect?.destroy();
+}
+panel.addEventListener('close', () => {
+  if (!panel.open) releaseClassPicker();
+});
+
 function renderPanel(title, html) {
+  releaseClassPicker();
   $('#panel-title').textContent = title;
   body.innerHTML = html;
   if (!panel.open) panel.showModal();
@@ -151,12 +160,65 @@ function upcoming(course, now = new Date()) {
   return slots;
 }
 
+function setupClassPicker(select) {
+  // 脚本加载失败时保留原生单选和原有的 change 事件。
+  if (!window.TomSelect) return;
+
+  function courseLabel(data, escape, withPhoto = false) {
+    const course = courses[Number(data.value)];
+    const photo = withPhoto ? `<img src="./assets/${escape(course.image)}.webp" alt="">` : '';
+    return `<div>${photo}<b>${escape(course.name)}</b><span>${escape(course.age)}</span></div>`;
+  }
+
+  const picker = new TomSelect(select, {
+    controlInput: null,
+    openOnFocus: false,
+    closeAfterSelect: true,
+    hideSelected: false,
+    onDelete: () => false,
+    render: { item: courseLabel, option: (data, escape) => courseLabel(data, escape, true) },
+    onDropdownClose() {
+      this.clearActiveOption();
+    },
+    onDropdownOpen(dropdown) {
+      this.setActiveOption(this.getOption(this.getValue()));
+      // 横屏时仅滚动弹窗，让列表完整显示。
+      const overflow = dropdown.getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom;
+      if (overflow > 0) panel.scrollTop += overflow + 8;
+    }
+  });
+
+  // 将展开动作与浏览器的异步聚焦分开，避免快速操作后列表自行重新打开。
+  function toggle() {
+    if (picker.isOpen) return picker.close();
+    picker.refreshOptions(false);
+    picker.open();
+  }
+  picker.control.addEventListener('click', event => {
+    event.stopImmediatePropagation();
+    toggle();
+  }, true);
+
+  picker.control.addEventListener('keydown', event => {
+    if (event.key === 'Backspace' || event.key === 'Delete') {
+      event.preventDefault();
+    } else if (event.key === ' ' || (!picker.isOpen && ['Enter', 'ArrowUp'].includes(event.key))) {
+      event.preventDefault();
+      if (picker.isOpen) picker.activeOption?.click();
+      else toggle();
+    } else {
+      return;
+    }
+    event.stopImmediatePropagation();
+  }, true);
+}
+
 function showTrial(selected = 0, slotIndex = 0) {
   renderPanel('预约免费体验', `
     <p class="notice">每位新学员可体验一次，选好时间即可生成试听卡。</p>
     <form id="trial-form">
       <label for="class-select">选择班级</label>
-      <select id="class-select">${courses.map((course, i) =>
+      <select id="class-select" name="course">${courses.map((course, i) =>
         `<option value="${i}" ${selected===i?'selected':''}>${course.name}　${course.age}</option>`).join('')}</select>
       <fieldset><legend>选择体验时间</legend><div id="slots"></div></fieldset>
       <p class="demo">作品演示 · 无需填写个人信息，不会实际占位</p>
@@ -173,6 +235,7 @@ function showTrial(selected = 0, slotIndex = 0) {
   }
   refreshTimes(slotIndex);
   select.onchange = () => refreshTimes(0);
+  setupClassPicker(select);
   $('#trial-form').onsubmit = event => {
     event.preventDefault();
     const i = Number(select.value);
