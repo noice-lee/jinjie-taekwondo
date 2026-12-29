@@ -1,0 +1,331 @@
+@font-face{font-family:Title;src:url('./assets/fonts/title-sc.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Barlow;src:url('./assets/fonts/barlow-800i.woff2') format('woff2');font-style:italic;font-weight:800;font-display:swap}
+
+:root {
+  --red:#ed241d;
+  --ink:#171719;
+  --subtle:#606168;
+  --line:#e5e5e7;
+  --title:Title, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --latin:italic 800 1em/1 Barlow, Impact, sans-serif;
+  --header:80px;
+  --edge:6.5%;
+  scroll-padding-top:var(--header);
+  scroll-behavior:smooth;
+}
+* {box-sizing:border-box}
+body, h1, h2, h3, p, ol, fieldset, figure {margin:0}
+body {font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:white; -webkit-text-size-adjust:100%}
+button, input, select {font:inherit; color:inherit}
+button, summary, a {touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+button, a {text-decoration:none; background:none; border:0; padding:0; cursor:pointer; color:inherit}
+button {display:inline-flex; align-items:center; justify-content:center; gap:10px}
+button:focus-visible, summary:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible + span {outline:3px solid #3683df; outline-offset:4px}
+img, video {display:block; max-width:100%; height:auto}
+svg {display:block; flex-shrink:0; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.symbols {position:absolute; width:0; height:0}
+.wrap {width:calc(100% - 2 * var(--edge)); max-width:1232px; margin-inline:auto}
+.sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.button {background:var(--red); color:white; border-radius:8px; padding:0 28px; min-height:58px; gap:24px; font-weight:700; font-size:17px; transition:background .2s, transform .2s}
+.button svg {transition:transform .2s}
+.button:active {transform:scale(.97)}
+.slashes {width:1.02em; height:.88em; transform:skew(-22deg); display:inline-block; margin:0 .13em 0 .15em; background:linear-gradient(90deg,var(--red) 25%,transparent 25% 37%,var(--red) 37% 62%,transparent 62% 74%,var(--red) 74%)}
+
+/* 导航 */
+.top {position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid #1010100d}
+.top-inner, nav, .brand {display:flex; align-items:center}
+.top-inner {height:calc(var(--header) - 1px); justify-content:space-between}
+.brand {line-height:1.18; gap:10px; color:#0b0b0c; flex-shrink:0}
+.brand span {font:900 24px/1.2 var(--title); letter-spacing:.02em; transform:skewX(-8deg)}
+.brand small {display:block; font:var(--latin); font-size:.48em; letter-spacing:.22em; margin-top:3px; transform:skewX(8deg)}
+nav {gap:clamp(32px,4.1vw,72px); padding-right:3%}
+nav a {font-weight:600; font-size:16px; position:relative; line-height:2.25; transition:color .2s}
+nav a[aria-current] {color:var(--red)}
+nav a[aria-current]::after {content:''; position:absolute; bottom:-6px; left:calc(50% - 11px); height:3px; width:22px; background:var(--red); transform:skewX(-20deg)}
+.nav-cta {min-height:44px; font-size:15px; gap:15px; padding-inline:21px; border-radius:7px}
+.nav-cta svg {width:18px; height:18px; stroke-width:2.3}
+#menu {display:none}
+
+/* 头图 */
+.hero {position:relative; overflow:hidden}
+.hero-inner::before {content:""; position:absolute; inset:0 -100vw; background:linear-gradient(110deg,#f4f4f4 30%,#fafafa 46%,#f2f2f2 67%); z-index:-3}
+.hero-inner {min-height:clamp(510px,42.5vw,660px); display:flex; flex-direction:column; justify-content:center; position:relative; padding-block:4.7% 5%; isolation:isolate}
+.watermark {position:absolute; left:20%; bottom:-.135em; font:var(--latin); font-size:clamp(195px,19.2vw,312px); letter-spacing:-.02em; line-height:1; color:#1414160a; z-index:-2; pointer-events:none; user-select:none}
+.hero-image {position:absolute; z-index:-1; width:74%; left:33%; top:50%; transform:translateY(-50%); mix-blend-mode:multiply; pointer-events:none}
+.hero-image img {width:100%; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 98%,transparent)}
+.hero-copy, .hero-actions {margin-left:.3%}
+.eyebrow {display:flex; align-items:center; font-weight:700; font-size:clamp(14px,1.15vw,18px); letter-spacing:.14em; gap:.7em; color:#37383c}
+.eyebrow .slashes {font-size:1.35em; height:.85em}
+.dot {width:4px; height:4px; background:currentColor; border-radius:50%}
+h1 {font:900 clamp(72px,6.85vw,108px)/1.09 var(--title); letter-spacing:-.035em; margin:.2em 0 .28em -.03em; transform:skew(-9deg); width:max-content; color:#101013}
+h1 strong {font-weight:inherit; display:block; color:var(--red); margin-left:-.04em}
+.hero-copy p {display:flex; gap:1em; align-items:center; font-size:clamp(15px,1.23vw,19px); font-weight:500; letter-spacing:.04em; color:#47474d}
+.hero-copy p span {display:block; width:1px; height:.78em; background:#b4b4b8}
+.hero-actions {display:flex; align-items:center; gap:clamp(24px,2.7vw,43px); margin-top:clamp(28px,2.8vw,40px)}
+.watch {text-align:left; gap:12px; font-weight:700; font-size:15px; line-height:1.45}
+.watch small {display:block; color:#696a71; font:500 13px/1.4 Arial,sans-serif; margin-top:2px; letter-spacing:.055em}
+.teaser {width:91px; height:54px; display:grid; place-items:center; position:relative; overflow:hidden; background:#171719; border-radius:8px; color:white}
+.teaser video {width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:.74; transition:transform .24s}
+.teaser svg {position:relative; width:29px; height:29px; padding:4px; border-radius:50%; background:#1818184d; border:1px solid #fffd}
+.play {display:grid; place-items:center; border-radius:50%; border:1.8px solid currentColor; width:46px; height:46px; transition:color .25s, background .25s, transform .25s}
+.play svg {width:21px; height:21px}
+
+/* 课程 */
+.block {padding-block:clamp(56px,5.6vw,88px)}
+.programs {padding-top:clamp(42px,4vw,70px)}
+.heading-row {display:flex; align-items:center; justify-content:space-between; margin-bottom:26px}
+h2 {font:900 36px/1.35 var(--title); letter-spacing:-.02em; display:flex; gap:.39em; align-items:center}
+h2 .slashes {font-size:.58em; height:1.16em}
+h2 small {font:var(--latin); font-size:.56em; letter-spacing:.03em; color:#92939a; margin-top:.45em}
+.text-action {min-height:44px; font-size:15px; font-weight:600}
+.text-action svg {width:19px; height:19px}
+.courses {display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,1.7vw,26px)}
+.course {position:relative; text-align:left; isolation:isolate; aspect-ratio:1.22; overflow:hidden; border-radius:14px; color:#fff; background:#323232; display:flex; align-items:flex-end; justify-content:space-between; padding:clamp(18px,1.9vw,30px)}
+.course img, .course::after {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .48s}
+.course::after {content:""; background:linear-gradient(0deg,#050405e0,transparent 64%); z-index:-1}
+.course .age {display:block; font-weight:700; font-size:14px; line-height:1.45; letter-spacing:.06em; margin-bottom:5px}
+.course strong {font:900 clamp(24px,2vw,32px)/1.32 var(--title)}
+.course .round {display:grid; place-items:center; width:42px; height:42px; border-radius:50%; border:1px solid #fffc; transition:background .2s, color .2s}
+.course .round svg {width:19px; height:19px}
+.course:nth-child(2) img {object-position:31% 50%}
+
+/* 道馆与常见问题 */
+.academy {background:#171719; color:white}
+.about, .faq {display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:8%}
+.coach {position:relative; display:block; border-radius:14px; overflow:hidden; height:100%; width:100%; background:#232323}
+.coach img {width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:65% center; opacity:.9}
+.coach .play {position:absolute; inset:0; margin:auto; width:64px; height:64px; background:#1114; backdrop-filter:blur(6px)}
+.about p, details p {line-height:1.95; font-size:16px; color:#c0c0c5; margin-top:22px}
+.timeline {padding:0; list-style:none; margin-top:25px}
+.timeline li {display:flex; gap:18px; align-items:baseline; font-weight:700; font-size:18px; padding:17px 0; border-top:1px solid #ffffff26}
+.timeline li:last-child {padding-bottom:0}
+.timeline b {font:var(--latin); color:#fc423b; font-size:23px}
+.timeline small {display:block; font-weight:400; color:#c0c0c5; font-size:15px; margin-top:4px}
+.faq {grid-template-columns:1fr 2fr; align-items:start}
+details {border-bottom:1px solid var(--line)}
+summary {cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-size:18px; padding:23px 0; gap:20px; font-weight:700}
+summary::-webkit-details-marker {display:none}
+details:first-child summary {padding-top:9px}
+summary::after {content:""; flex:none; width:18px; height:18px; background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat; transition:transform .2s}
+details[open] summary::after {transform:rotate(45deg); color:var(--red)}
+details p {margin:0 32px 22px 0; color:var(--subtle)}
+.outro {padding:46px 0; background:var(--red); color:white}
+.outro .wrap, footer {display:flex; align-items:center; justify-content:space-between}
+.outro h2 {font-size:clamp(30px,3.2vw,48px); transform:skewX(-9deg)}
+.outro .button {background:#fff; color:#151518}
+footer {gap:25px; padding-block:46px; color:var(--subtle); font-size:14px}
+footer .brand span {font-size:20px}
+footer a:last-child {display:flex; align-items:center; gap:4px; font-weight:600}
+footer svg {width:16px; height:16px}
+
+@media (hover:hover) {
+  .button:hover {background:#d41e19; color:#fff}
+  .button:hover svg {transform:translateX(3px)}
+  nav a:hover, .watch:hover, .text-action:hover, footer a:last-child:hover, summary:hover {color:var(--red)}
+  .watch:hover video {transform:scale(1.1)}
+  .coach:hover .play {transform:scale(1.08); color:white; background:var(--red); border-color:var(--red)}
+  .course:hover img {transform:scale(1.06)}
+  .course:hover .round {background:white; color:#161616}
+}
+
+@media (min-width:1101px) and (max-width:1300px) {
+  .hero-image {left:36%; width:71%}
+  .hero-actions .button {gap:16px; padding-inline:22px}
+  .teaser {width:76px; height:48px}
+}
+@media (max-width:1100px) {
+  :root {--edge:5%; --header:74px}
+  nav {gap:30px; padding:0}
+  .hero-inner {min-height:475px}
+  .hero-image {left:38%; width:66%}
+  .teaser {width:75px; height:48px}
+  .hero-actions {gap:22px}
+  .hero-actions .button {min-height:54px; font-size:16px; padding-inline:20px; gap:12px}
+  .hero-copy p {gap:.75em}
+  h2 {font-size:32px}
+  .about, .faq {gap:5%}
+  .course {aspect-ratio:1.02}
+  .course .round {width:36px; height:36px}
+}
+
+@media (max-width:900px) {
+  :root {--header:66px}
+  .brand {gap:6px}
+  .brand span {font-size:20px}
+  .brand img {width:44px}
+  .nav-cta {margin-left:auto; min-height:38px; font-size:14px; padding-inline:16px; gap:9px}
+  .nav-cta svg {width:16px}
+  #menu {display:flex; flex-direction:column; width:44px; height:44px; gap:5px; margin:0 -10px 0 8px}
+  #menu i {width:22px; height:2px; background:var(--ink); transition:transform .25s, opacity .2s}
+  #menu[aria-expanded="true"] i:first-child {transform:translateY(7px) rotate(45deg)}
+  #menu[aria-expanded="true"] i:last-child {transform:translateY(-7px) rotate(-45deg)}
+  #menu[aria-expanded="true"] i:nth-child(2) {opacity:0}
+  nav {position:absolute; top:100%; inset-inline:0; display:none; flex-direction:column; gap:0; align-items:stretch; background:white; padding:0 var(--edge) 12px; box-shadow:0 20px 24px #1616160d}
+  nav.open {display:flex}
+  nav a {line-height:3.3; border-top:1px solid var(--line); font-size:15px}
+  nav a[aria-current]::after {display:none}
+  h1 {font-size:clamp(54px,7.3vw,68px)}
+  .hero-copy p {font-size:13px}
+  .hero-actions {gap:16px}
+  .hero-actions .button {min-height:48px; padding-inline:15px; font-size:14px; gap:8px}
+  .hero-actions .button svg {width:18px}
+  .watch {font-size:13px; gap:8px}
+  .watch small {font-size:12px}
+  .play {width:39px; height:39px}
+  .hero-inner {min-height:405px}
+  .hero-image {left:39%; width:65%}
+  .teaser {width:60px; height:41px}
+  .eyebrow {font-size:13px}
+  h2 {font-size:29px}
+  .course {padding:16px; aspect-ratio:.85}
+  .course strong {font-size:21px}
+  .course .age {font-size:13px}
+  .course .round {width:30px; height:30px}
+  .course .round svg {width:15px}
+  .course:nth-child(2) img {object-position:24%}
+  .about {gap:5%; grid-template-columns:1fr 1.1fr}
+  .about p, details p {font-size:15px}
+  .timeline small {font-size:14px}
+  .timeline li, summary {font-size:16px}
+  .faq {grid-template-columns:1fr 2.5fr}
+  footer {font-size:12px}
+}
+
+@media (max-width:700px) {
+  :root {--edge:5.3%; --header:64px}
+  .brand span {font-size:18px}
+  .brand img {width:40px}
+  .nav-cta {min-height:36px; border-radius:6px; font-size:13px; padding-inline:14px}
+  .hero-inner {text-align:center; padding:32px 0 30px; align-items:center; min-height:0}
+  .hero-copy, .hero-actions {margin-left:0}
+  .eyebrow {justify-content:center; font-size:13px; letter-spacing:.105em}
+  .eyebrow .slashes {font-size:1.1em}
+  h1 {font-size:min(10.2vw,60px); line-height:1.26; margin:.23em auto .24em; padding-right:.12em; white-space:nowrap; letter-spacing:-.055em}
+  h1 strong {display:inline; margin-left:.17em}
+  .hero-copy p {justify-content:center; font-size:clamp(12px,3.45vw,16px); gap:.83em}
+  .hero-image {position:relative; top:auto; left:auto; transform:none; width:111%; max-width:610px; margin:22px auto 0; align-self:center; flex:none; margin-inline:0}
+  .watermark {font-size:25vw; bottom:auto; top:41%; left:-2%}
+  .hero-actions {gap:5vw; margin-top:22px; justify-content:center; width:100%}
+  .hero-actions .button {font-size:16px; min-height:50px; padding-inline:20px; gap:14px}
+  .teaser {width:clamp(62px,18vw,80px); height:46px; border-radius:6px}
+  .hero-actions .button svg {width:20px}
+  .watch {gap:10px; font-size:14px}
+  .play {width:42px; height:42px}
+  .block {padding-block:42px}
+  .programs {padding-top:29px}
+  .heading-row {margin-bottom:16px}
+  h2 {font-size:26px}
+  h2 small {font-size:.54em}
+  .text-action {font-size:13px; gap:6px}
+  .text-action svg {width:17px; height:17px}
+  .courses {grid-template-columns:1fr; gap:16px}
+  .course {aspect-ratio:1.74; padding:20px; border-radius:12px}
+  .course img {object-position:center 29%}
+  .course:nth-child(2) img {object-position:center 20%}
+  .course strong {font-size:25px}
+  .course .age {font-size:14px; margin-bottom:2px}
+  .course .round {width:38px; height:38px}
+  .course .round svg {width:18px}
+  .about, .faq {grid-template-columns:1fr; gap:24px}
+  .coach {aspect-ratio:1.65; height:auto; border-radius:12px}
+  .coach .play {width:52px; height:52px}
+  .about p {margin-top:16px}
+  .timeline {margin-top:18px}
+  .timeline li {padding:14px 0}
+  summary {padding-block:20px; gap:12px}
+  details p {margin-right:16px}
+  .outro {padding:32px 0}
+  .outro h2 {font-size:clamp(20px,6.2vw,28px)}
+  .outro .button {font-size:14px; gap:8px; padding-inline:14px; min-height:46px}
+  .outro .button svg {width:18px}
+  footer {padding-block:28px calc(26px + env(safe-area-inset-bottom)); flex-wrap:wrap; gap:16px}
+  footer .brand span {font-size:17px}
+  footer p {order:3; width:100%}
+}
+@media (max-width:370px) {
+  :root {--edge:4.5%}
+  .nav-cta {padding-inline:12px}
+  .nav-cta svg {display:none}
+  .hero-actions {gap:4vw}
+  .hero-actions .button {padding-inline:14px; font-size:15px; gap:8px}
+  .teaser {height:42px; width:55px}
+  .hero-copy p {gap:.66em}
+  .watch {font-size:13px; gap:7px}
+  .play {width:36px; height:36px}
+  h2 {font-size:23px}
+  .outro .button {font-size:13px; padding-inline:10px}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {scroll-behavior:auto}
+  *,*::before,*::after {transition:none!important; animation:none!important}
+}
+
+/* 视频与试听窗口 */
+body:has(dialog[open]) {overflow:hidden}
+dialog {border:0; padding:0; color:var(--ink); overscroll-behavior:contain; max-height:90vh; max-height:90dvh; border-radius:18px; box-shadow:0 18px 90px #0003}
+dialog::backdrop {background:#07070bc4; backdrop-filter:blur(5px)}
+.close {width:42px; height:42px; border-radius:50%; background:#f2f2f3; flex:none}
+.close svg {width:20px; height:20px}
+.close:hover {background:#e8e8ea}
+#film {width:min(94%,1040px,150vh); color:white; overflow:visible; background:#141416; border-radius:12px}
+#film video {width:100%; aspect-ratio:16/9; border-radius:inherit}
+#film button {position:absolute; z-index:1; right:0; top:-52px; background:#333b; color:white; border:1px solid #fffa}
+.film-error {padding:12px; text-align:center}
+.film-error a {text-decoration:underline}
+#panel {width:min(92%,480px); padding:26px 30px 30px; scrollbar-width:thin}
+.panel-head {display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px}
+.panel-head h2 {font-size:26px; outline:none}
+.panel-head h2::before {content:""; transform:skew(-19deg); background:var(--red); width:6px; height:24px; margin-left:3px}
+.detail-photo {width:100%; aspect-ratio:2.15; border-radius:12px; object-fit:cover; object-position:50% 22%}
+.meta {font-size:15px; margin-block:18px 10px; color:#cc1b15; font-weight:bold}
+.description, .notice {font-size:15px; line-height:1.8; color:var(--subtle)}
+.focus-list {display:flex; gap:8px; margin:16px 0 26px; padding:0; list-style:none}
+.focus-list li {background:#f4f4f5; padding:6px 12px; border-radius:5px; font-size:14px}
+#panel .button {min-height:50px; gap:12px; font-size:16px}
+.full {width:100%}
+.demo {color:#707178; font-size:13px; line-height:1.6; margin:18px 0}
+.schedule-row {display:flex; width:100%; text-align:left; justify-content:space-between; border-bottom:1px solid var(--line); padding:20px 0; font-size:14px; gap:4px}
+.schedule-row b {font-size:18px}
+.schedule-row small {display:block; margin-top:4px; color:var(--subtle); font-size:14px}
+.schedule-row svg {color:var(--red); width:18px}
+.schedule-row:hover b {color:var(--red)}
+#trial-form > label, legend {display:block; padding:0; font-size:15px; font-weight:700; margin-bottom:10px}
+#trial-form > label, fieldset {margin-top:22px}
+fieldset {padding:0; border:0; min-width:0}
+select {background:#fff; padding:12px; border:1px solid #d8d8dc; width:100%; border-radius:8px; min-height:48px; cursor:pointer; font-size:16px}
+#slots {display:grid; gap:9px}
+#slots label {cursor:pointer; position:relative}
+#slots span {display:flex; align-items:center; gap:16px; border:1px solid #d8d8dc; min-height:52px; border-radius:8px; padding:0 16px; font-size:15px}
+#slots small {margin-left:auto}
+#slots input:checked + span {background:#fff3f2; color:#bd1914; border-color:var(--red)}
+.ticket {background:#1a1a1e; color:white; padding:24px; margin-bottom:20px; border-radius:14px; border-top:6px solid var(--red)}
+.ticket small {float:right; color:#d7d7d7}
+.ticket h3 {margin:24px 0 3px; font:900 26px/1.5 var(--title)}
+.ticket p {color:#dededf}
+.ticket .ticket-date {border-top:1px dashed #ffffff66; padding-top:18px; margin-top:18px; color:white; font-size:20px; font-weight:700}
+.ticket-actions {display:flex; align-items:center; justify-content:space-between}
+.ticket-actions #edit {min-height:48px; padding-inline:10px; font-size:15px}
+.ticket-actions .button {min-width:45%}
+@media (max-width:540px) {
+  #panel {width:100%; max-width:100%; margin:auto 0 0; border-radius:20px 20px 0 0; padding:20px 5.3% calc(24px + env(safe-area-inset-bottom)); max-height:94dvh}
+  .panel-head h2 {font-size:23px}
+  .panel-head .close {width:36px; height:36px}
+  .description, .notice {font-size:14px}
+  .focus-list li {padding:5px 9px; font-size:13px}
+  .schedule-row small {font-size:clamp(11.5px,3.4vw,14px)}
+  .ticket {padding:18px}
+  .ticket .ticket-date {font-size:18px}
+  #slots span {font-size:14px; gap:10px; padding-inline:12px}
+}
+@media (max-height:560px) {
+  #film button {top:8px; right:8px}
+}
+@media (max-height:650px) {
+  #panel {padding-block:14px calc(14px + env(safe-area-inset-bottom))}
+  .panel-head, #trial-form > label, legend {margin-bottom:6px}
+  #trial-form > label, fieldset {margin-top:10px}
+  .notice {font-size:13px; line-height:1.5}
+  .demo {margin-block:12px}
+  #slots span {min-height:44px}
+  #slots {gap:6px}
+}
